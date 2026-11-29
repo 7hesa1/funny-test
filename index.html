@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>认知水平测试</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #111827;
+    --ink-soft: #374151;
+    --muted: #6b7280;
+    --faint: #9ca3af;
+    --line: #e5e7eb;
+    --line-soft: #f0f1f3;
+    --surface: #f8f9fa;
+    --radius: 8px;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button {
+    font: inherit;
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .site {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 760px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- header ---------- */
+
+  .topbar {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 68px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .brand-en {
+    color: var(--faint);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .topbar-note {
+    color: var(--faint);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  /* ---------- layout ---------- */
+
+  main {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+
+  .screen {
+    width: 100%;
+    animation: screen-in 280ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @keyframes screen-in {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .eyebrow {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+  }
+
+  /* ---------- start ---------- */
+
+  .start-screen {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    justify-content: flex-start;
+    max-width: 640px;
+    padding: clamp(48px, 11vh, 112px) 0 56px;
+  }
+
+  .start-screen h1 {
+    max-width: 9em;
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(38px, 9vw, 56px);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+  }
+
+  .intro {
+    max-width: 35em;
+    margin: 24px 0 0;
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.85;
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.01em;
+  }
+
+  .facts span + span::before {
+    display: inline-block;
+    width: 1px;
+    height: 10px;
+    margin: 0 12px;
+    background: var(--line);
+    vertical-align: -1px;
+    content: "";
+  }
+
+  .primary-btn {
+    width: 100%;
+    max-width: 320px;
+    min-height: 56px;
+    margin-top: 38px;
+    padding: 14px 24px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease,
+      transform 150ms ease;
+  }
+
+  .primary-btn:hover {
+    border-color: #000000;
+    background: #000000;
+  }
+
+  .primary-btn:active {
+    transform: translateY(1px);
+  }
+
+  .fineprint {
+    margin: 18px 0 0;
+    color: var(--faint);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  /* ---------- quiz ---------- */
+
+  .quiz-screen {
+    flex: 1 0 auto;
+    padding: 28px 0 48px;
+  }
+
+  .progress-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  .progress-percent {
+    color: var(--faint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 2px;
+    margin-top: 10px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--line);
+  }
+
+  .progress-fill {
+    width: 25%;
+    height: 100%;
+    background: var(--ink);
+    transition: width 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .question-block {
+    max-width: 640px;
+    padding-top: clamp(40px, 8vh, 68px);
+  }
+
+  .q-index {
+    margin: 0 0 12px;
+    color: var(--faint);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+  }
+
+  .q-title {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(24px, 5.5vw, 32px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.45;
+    outline: none;
+  }
+
+  .q-hint {
+    margin: 12px 0 0;
+    color: var(--faint);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 32px;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 60px;
+    padding: 13px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #ffffff;
+    color: #1f2937;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 140ms ease, background-color 140ms ease,
+      opacity 140ms ease;
+  }
+
+  .option:hover {
+    border-color: var(--faint);
+    background: #fcfcfd;
+  }
+
+  .option:active {
+    background: #f7f7f8;
+  }
+
+  .option-letter {
+    display: grid;
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    place-items: center;
+    border: 1px solid #d1d5db;
+    border-radius: 50%;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    transition: border-color 140ms ease, color 140ms ease;
+  }
+
+  .option-text {
+    flex: 1 1 auto;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .option-mark {
+    position: relative;
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 50%;
+    transition: border-color 140ms ease;
+  }
+
+  .option-mark::after {
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: var(--ink);
+    content: "";
+    transform: scale(0);
+    transition: transform 140ms ease;
+  }
+
+  .option.is-selected {
+    border-color: var(--ink);
+    background: var(--surface);
+  }
+
+  .option.is-selected .option-letter {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .option.is-selected .option-mark {
+    border-color: var(--ink);
+  }
+
+  .option.is-selected .option-mark::after {
+    transform: scale(1);
+  }
+
+  .option.is-dimmed {
+    opacity: 0.45;
+  }
+
+  /* ---------- result ---------- */
+
+  .result-screen {
+    max-width: 680px;
+    padding: clamp(44px, 9vh, 76px) 0 40px;
+  }
+
+  .result-screen .eyebrow {
+    margin-bottom: 20px;
+  }
+
+  .result-title {
+    max-width: 11em;
+    margin: 0;
+    color: #0f172a;
+    font-size: clamp(38px, 8.8vw, 58px);
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    line-height: 1.16;
+    text-wrap: balance;
+    outline: none;
+  }
+
+  .result-body {
+    max-width: 620px;
+    margin-top: 32px;
+  }
+
+  .result-body p {
+    margin: 0 0 18px;
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.85;
+  }
+
+  .result-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .result-body p.result-advice {
+    padding-left: 14px;
+    border-left: 2px solid var(--ink);
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .result-supplement {
+    max-width: 620px;
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+  }
+
+  .result-supplement-title {
+    margin: 0 0 7px;
+    color: var(--faint);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+  }
+
+  .result-supplement-text {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .result-actions {
+    margin-top: 42px;
+  }
+
+  .secondary-btn {
+    width: 100%;
+    max-width: 240px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border: 1px solid #d1d5db;
+    border-radius: var(--radius);
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease,
+      opacity 200ms ease, visibility 200ms ease;
+  }
+
+  .secondary-btn:hover {
+    border-color: var(--ink);
+    background: #fcfcfd;
+  }
+
+  .secondary-btn.is-gone {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .result-footnote {
+    margin: 56px 0 0;
+    color: #b0b5bd;
+    font-size: 10px;
+    letter-spacing: 0.03em;
+    line-height: 1.6;
+  }
+
+  /* ---------- footer ---------- */
+
+  .site-footer {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0 24px;
+    border-top: 1px solid var(--line-soft);
+    color: var(--faint);
+    font-size: 10px;
+    letter-spacing: 0.03em;
+  }
+
+  /* ---------- modal ---------- */
+
+  .modal-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: modal-fade 160ms ease-out both;
+  }
+
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.32);
+  }
+
+  .modal {
+    position: relative;
+    width: 100%;
+    max-width: 352px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.14);
+    animation: modal-in 180ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .modal-kicker {
+    margin: 0 0 8px;
+    color: var(--faint);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+  }
+
+  .modal-message {
+    margin: 0 0 20px;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .modal-btn {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 18px;
+    border: 1px solid var(--ink);
+    border-radius: 7px;
+    background: var(--ink);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .modal-btn:hover {
+    border-color: #000000;
+    background: #000000;
+  }
+
+  @keyframes modal-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.995);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* ---------- responsive ---------- */
+
+  @media (max-width: 480px) {
+    .site {
+      padding: 0 20px;
+    }
+
+    .topbar {
+      height: 60px;
+    }
+
+    .brand-en {
+      display: none;
+    }
+
+    .start-screen {
+      padding-top: clamp(44px, 9vh, 72px);
+    }
+
+    .start-screen h1 {
+      font-size: clamp(36px, 11vw, 46px);
+    }
+
+    .intro {
+      font-size: 15px;
+    }
+
+    .question-block {
+      padding-top: 40px;
+    }
+
+    .options {
+      margin-top: 28px;
+    }
+
+    .option {
+      min-height: 62px;
+      padding: 13px 14px;
+    }
+
+    .option-text {
+      font-size: 15px;
+    }
+
+    .result-screen {
+      padding-top: 44px;
+    }
+
+    .result-title {
+      font-size: clamp(30px, 9.4vw, 42px);
+    }
+
+    .result-body {
+      margin-top: 28px;
+    }
+
+    .result-body p {
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    .result-footnote {
+      margin-top: 48px;
+    }
+
+    .site-footer {
+      font-size: 9px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body data-phase="start">
+  <div class="site" id="site">
+    <header class="topbar">
+      <div class="brand">
+        认知测评
+        <span class="brand-en">Cognitive Assessment</span>
+      </div>
+      <div class="topbar-note" id="topbarNote">简版 · 4 题</div>
+    </header>
+
+    <main id="app">
+      <section class="screen start-screen" id="startScreen" aria-labelledby="startTitle">
+        <p class="eyebrow">一般认知能力 · 简版</p>
+        <h1 id="startTitle">认知水平测试</h1>
+        <p class="intro">本测试共 4 题，约需 3 分钟。请凭第一直觉作答，不要查阅资料。</p>
+        <div class="facts" aria-label="测试信息">
+          <span>4 道题</span>
+          <span>约 3 分钟</span>
+          <span>匿名</span>
+        </div>
+        <button class="primary-btn" id="startBtn" type="button">开始测试</button>
+        <p class="fineprint">请在安静环境下独立完成。</p>
+      </section>
+
+      <section class="screen quiz-screen" id="quizScreen" aria-labelledby="qTitle" hidden>
+        <div class="progress-head">
+          <span id="progressLabel">第 1 题 / 共 4 题</span>
+          <span class="progress-percent" id="progressPercent">25%</span>
+        </div>
+        <div
+          class="progress-track"
+          id="progressTrack"
+          role="progressbar"
+          aria-label="答题进度"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="25"
+        >
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="question-block">
+          <p class="q-index" id="qIndex">第 1 题</p>
+          <h2 class="q-title" id="qTitle" tabindex="-1"></h2>
+          <p class="q-hint" id="qHint">单选 · 选择后自动进入下一题</p>
+          <div class="options" id="options" role="group" aria-labelledby="qTitle"></div>
+        </div>
+      </section>
+
+      <section class="screen result-screen" id="resultScreen" aria-labelledby="resultTitle" hidden>
+        <p class="eyebrow">测试结果</p>
+        <h1 class="result-title" id="resultTitle" tabindex="-1"></h1>
+        <div class="result-body" id="resultBody"></div>
+        <aside
+          class="result-supplement"
+          id="resultSupplement"
+          aria-labelledby="resultSupplementTitle"
+          hidden
+        >
+          <p class="result-supplement-title" id="resultSupplementTitle">补充诊断</p>
+          <p class="result-supplement-text">你疑似有点被互联网烂梗熏入味了</p>
+        </aside>
+        <div class="result-actions">
+          <button class="secondary-btn" id="retryBtn" type="button">再测一次</button>
+        </div>
+        <p class="result-footnote">本测试结果不具备任何参考价值</p>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="siteFooter">
+      <span>认知测评 · 简版</span>
+      <span>仅供一般性参考</span>
+    </footer>
+  </div>
+
+  <div class="modal-layer" id="modalLayer" hidden>
+    <div class="modal-backdrop" aria-hidden="true"></div>
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalKicker" aria-describedby="modalMessage">
+      <p class="modal-kicker" id="modalKicker">提示</p>
+      <p class="modal-message" id="modalMessage"></p>
+      <button class="modal-btn" id="modalBtn" type="button">好吧</button>
+    </div>
+  </div>
+
+<script>
+  (function () {
+    "use strict";
+
+    var QUESTIONS = [
+      {
+        prompt: "氯气的发现者是（）",
+        options: ["于勒", "舍勒", "舍得", "山姆·费舍尔"],
+        answer: 1
+      },
+      {
+        prompt: "镭元素的发现者是（）",
+        options: ["玛丽·居里", "门捷列夫", "你真的想选这个吗？", "弗朗茨·哈珀"],
+        answer: 0
+      },
+      {
+        prompt: "新闻三要素是（）",
+        options: [
+          "安东·尤丁采夫",
+          "尼基塔·布亚诺夫",
+          "维亚切斯拉夫·巴兰尼科夫",
+          "新（New）、事实（Truth）、报道（communication）"
+        ],
+        answer: 3
+      },
+      {
+        prompt: "当你身边有人突然晕倒时，你应该（）",
+        options: ["打 120", "打 110", "看 30 秒广告复活这个人", "给他人工呼吸"],
+        answer: 0
+      }
+    ];
+
+    var AI_OPTIONS = [
+      { label: "几乎不用", usesAI: false },
+      { label: "偶尔", usesAI: false },
+      { label: "经常", usesAI: true },
+      { label: "离不开", usesAI: true }
+    ];
+
+    var RESULTS = {
+      noai_low: {
+        title: "纯天然的笨蛋",
+        paragraphs: [
+          "你几乎全答错了，同时你平时基本不用 AI。",
+          "那就没什么可推卸的了：不是工具的错，不是环境的错，是原装的。",
+          "建议：多少接触一点 AI，至少以后还能赖它。"
+        ]
+      },
+      ai_low: {
+        title: "脑子用坏了",
+        paragraphs: [
+          "你答错了一大半，同时你每天都在用 AI。",
+          "这个组合只有一个解释：你把思考外包得太彻底，脑子已经退货了。",
+          "以前你至少还会自己想一想；现在你连题目都懒得读完，直接等答案。",
+          "建议：戒断一周，看看还能不能独立做完一顿饭。"
+        ]
+      },
+      noai_high: {
+        title: "也许你知识面挺广的",
+        paragraphs: [
+          "你答对了不少，这确实说明了一些东西。",
+          "不过需要说明的是，答对题这件事究竟能说明什么，本身是有讨论空间的。有的人确实知识面广，但这未必意味着认知水平没有受损；也有的人只是记性好，或者恰好蒙对——这两种情况从分数上区分不出来。当然，也不排除你确实理解得比较透彻，这一点我并不否认。",
+          "但话又说回来，单次测试的样本太小，题目本身也未必严谨，状态、环境、甚至你对题意的理解，都可能影响结果。所以与其说这个分数证明了什么，不如说它提供了一种可能性；至于这种可能性有多大，坦率讲，我没法给出确定判断。",
+          "也不一定非要判断——重要的或许是你自己怎么想，而不是一次测试的结果。",
+          "当然，这只是我的一点看法，不一定对。"
+        ]
+      },
+      ai_high: {
+        title: "你是不是偷偷问 AI 了",
+        paragraphs: [
+          "你答对了很多，同时你说你经常用 AI。",
+          "那这事就没什么好说的了。这么高的正确率，只能说明你在做题的时候把题发给了 AI——毕竟你平时就是这么用它的。",
+          "结论：不算数。"
+        ]
+      }
+    };
+
+    var RETRY_MESSAGES = [
+      "行吧，反正那也没什么用不是吗",
+      "真的没用",
+      "你还挺执着"
+    ];
+
+    var LETTERS = ["A", "B", "C", "D"];
+    var prefersReducedMotion = window.matchMedia
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false;
+    var advanceDelay = prefersReducedMotion ? 80 : 200;
+
+    var startScreen = document.getElementById("startScreen");
+    var quizScreen = document.getElementById("quizScreen");
+    var resultScreen = document.getElementById("resultScreen");
+    var startBtn = document.getElementById("startBtn");
+    var retryBtn = document.getElementById("retryBtn");
+    var siteFooter = document.getElementById("siteFooter");
+    var topbarNote = document.getElementById("topbarNote");
+    var progressLabel = document.getElementById("progressLabel");
+    var progressPercent = document.getElementById("progressPercent");
+    var progressTrack = document.getElementById("progressTrack");
+    var progressFill = document.getElementById("progressFill");
+    var qIndex = document.getElementById("qIndex");
+    var qTitle = document.getElementById("qTitle");
+    var qHint = document.getElementById("qHint");
+    var optionsEl = document.getElementById("options");
+    var resultTitle = document.getElementById("resultTitle");
+    var resultBody = document.getElementById("resultBody");
+    var resultSupplement = document.getElementById("resultSupplement");
+    var site = document.getElementById("site");
+    var modalLayer = document.getElementById("modalLayer");
+    var modalMessage = document.getElementById("modalMessage");
+    var modalBtn = document.getElementById("modalBtn");
+
+    var questionIndex = 0;
+    var correctCount = 0;
+    var selectedAnswers = [];
+    var aiUse = false;
+    var aiPhase = false;
+    var locked = false;
+    var started = false;
+    var retryClicks = 0;
+    var modalOpen = false;
+    var lockedScrollY = 0;
+
+    function focusWithoutScroll(element) {
+      if (!element) {
+        return;
+      }
+      try {
+        element.focus({ preventScroll: true });
+      } catch (error) {
+        element.focus();
+      }
+    }
+
+    function scrollToTop() {
+      window.scrollTo(0, 0);
+    }
+
+    function setPhase(phase) {
+      document.body.setAttribute("data-phase", phase);
+    }
+
+    function setProgress(percent) {
+      progressFill.style.width = percent + "%";
+      progressTrack.setAttribute("aria-valuenow", String(percent));
+      progressPercent.textContent = percent + "%";
+    }
+
+    function buildOption(label, index) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "option";
+      button.setAttribute("aria-pressed", "false");
+      button.dataset.index = String(index);
+
+      var letter = document.createElement("span");
+      letter.className = "option-letter";
+      letter.setAttribute("aria-hidden", "true");
+      letter.textContent = LETTERS[index];
+
+      var text = document.createElement("span");
+      text.className = "option-text";
+      text.textContent = label;
+
+      var mark = document.createElement("span");
+      mark.className = "option-mark";
+      mark.setAttribute("aria-hidden", "true");
+
+      button.appendChild(letter);
+      button.appendChild(text);
+      button.appendChild(mark);
+
+      button.addEventListener("click", function () {
+        selectOption(index, button);
+      });
+
+      return button;
+    }
+
+    function renderStep() {
+      locked = false;
+      optionsEl.replaceChildren();
+
+      if (aiPhase) {
+        progressLabel.textContent = "最后一步";
+        setProgress(100);
+        qIndex.textContent = "使用习惯";
+        qTitle.textContent = "你每天使用 AI 的频率？";
+        qHint.textContent = "单选 · 选择后查看结果";
+
+        for (var i = 0; i < AI_OPTIONS.length; i += 1) {
+          optionsEl.appendChild(buildOption(AI_OPTIONS[i].label, i));
+        }
+
+        setPhase("ai");
+      } else {
+        var question = QUESTIONS[questionIndex];
+        var questionNumber = questionIndex + 1;
+        var percent = Math.round((questionNumber / QUESTIONS.length) * 100);
+
+        progressLabel.textContent =
+          "第 " + questionNumber + " 题 / 共 " + QUESTIONS.length + " 题";
+        setProgress(percent);
+        qIndex.textContent = "第 " + questionNumber + " 题";
+        qTitle.textContent = question.prompt;
+        qHint.textContent = "单选 · 选择后自动进入下一题";
+
+        for (var j = 0; j < question.options.length; j += 1) {
+          optionsEl.appendChild(buildOption(question.options[j], j));
+        }
+
+        setPhase("quiz");
+      }
+
+      scrollToTop();
+      focusWithoutScroll(qTitle);
+    }
+
+    function selectOption(index, button) {
+      if (locked) {
+        return;
+      }
+
+      locked = true;
+      button.classList.add("is-selected");
+      button.setAttribute("aria-pressed", "true");
+
+      var optionButtons = optionsEl.querySelectorAll(".option");
+      for (var i = 0; i < optionButtons.length; i += 1) {
+        if (optionButtons[i] !== button) {
+          optionButtons[i].classList.add("is-dimmed");
+          optionButtons[i].setAttribute("aria-disabled", "true");
+        }
+      }
+
+      if (aiPhase) {
+        aiUse = AI_OPTIONS[index].usesAI;
+      } else {
+        selectedAnswers[questionIndex] = index;
+
+        if (index === QUESTIONS[questionIndex].answer) {
+          correctCount += 1;
+        }
+      }
+
+      window.setTimeout(function () {
+        if (aiPhase) {
+          showResult();
+          return;
+        }
+
+        questionIndex += 1;
+
+        if (questionIndex < QUESTIONS.length) {
+          renderStep();
+        } else {
+          aiPhase = true;
+          renderStep();
+        }
+      }, advanceDelay);
+    }
+
+    function showResult() {
+      var high = correctCount >= 3;
+      var key = (aiUse ? "ai_" : "noai_") + (high ? "high" : "low");
+      var result = RESULTS[key];
+
+      resultTitle.textContent = result.title;
+      resultBody.replaceChildren();
+
+      for (var i = 0; i < result.paragraphs.length; i += 1) {
+        var paragraph = document.createElement("p");
+        paragraph.textContent = result.paragraphs[i];
+
+        if (result.paragraphs[i].indexOf("建议：") === 0) {
+          paragraph.className = "result-advice";
+        }
+
+        resultBody.appendChild(paragraph);
+      }
+
+      var memeSignals = 0;
+
+      if (selectedAnswers[0] >= 2) {
+        memeSignals += 1;
+      }
+
+      if (selectedAnswers[2] >= 0 && selectedAnswers[2] <= 2) {
+        memeSignals += 1;
+      }
+
+      if (selectedAnswers[3] === 3) {
+        memeSignals += 1;
+      }
+
+      resultSupplement.hidden = memeSignals < 2;
+
+      resultScreen.dataset.quadrant = key;
+      quizScreen.hidden = true;
+      resultScreen.hidden = false;
+      siteFooter.hidden = true;
+      topbarNote.textContent = "测试结果";
+      setPhase("result");
+
+      scrollToTop();
+      focusWithoutScroll(resultTitle);
+    }
+
+    function lockPageScroll() {
+      lockedScrollY = window.scrollY || window.pageYOffset || 0;
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.position = "fixed";
+      document.body.style.top = "-" + lockedScrollY + "px";
+      document.body.style.left = "0";
+      document.body.style.right = "0";
+      document.body.style.width = "100%";
+      document.body.style.overflow = "hidden";
+    }
+
+    function unlockPageScroll() {
+      document.documentElement.style.overflow = "";
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.left = "";
+      document.body.style.right = "";
+      document.body.style.width = "";
+      document.body.style.overflow = "";
+      window.scrollTo(0, lockedScrollY);
+    }
+
+    function openModal(message) {
+      if (modalOpen) {
+        return;
+      }
+
+      modalOpen = true;
+      modalMessage.textContent = message;
+      site.inert = true;
+      modalLayer.hidden = false;
+      lockPageScroll();
+      focusWithoutScroll(modalBtn);
+    }
+
+    function closeModal() {
+      if (!modalOpen) {
+        return;
+      }
+
+      modalOpen = false;
+      modalLayer.hidden = true;
+      site.inert = false;
+      unlockPageScroll();
+
+      if (!retryBtn.disabled) {
+        focusWithoutScroll(retryBtn);
+      }
+    }
+
+    startBtn.addEventListener("click", function () {
+      if (started) {
+        return;
+      }
+
+      started = true;
+      selectedAnswers = [];
+      startScreen.hidden = true;
+      quizScreen.hidden = false;
+      renderStep();
+    });
+
+    retryBtn.addEventListener("click", function () {
+      if (modalOpen || retryClicks >= 4) {
+        return;
+      }
+
+      retryClicks += 1;
+
+      if (retryClicks === 4) {
+        retryBtn.blur();
+        retryBtn.classList.add("is-gone");
+        retryBtn.disabled = true;
+        retryBtn.setAttribute("aria-hidden", "true");
+        retryBtn.tabIndex = -1;
+        return;
+      }
+
+      openModal(RETRY_MESSAGES[retryClicks - 1]);
+    });
+
+    modalBtn.addEventListener("click", closeModal);
+
+    document.addEventListener("keydown", function (event) {
+      if (!modalOpen) {
+        return;
+      }
+
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+
+      if (event.key === "Tab") {
+        event.preventDefault();
+        focusWithoutScroll(modalBtn);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
