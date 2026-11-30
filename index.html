@@ -252,7 +252,7 @@
   }
 
   .progress-fill {
-    width: 25%;
+    width: 13%;
     height: 100%;
     background: var(--ink);
     transition: width 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -279,6 +279,7 @@
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.45;
+    text-wrap: balance;
     outline: none;
   }
 
@@ -684,16 +685,16 @@
         认知测评
         <span class="brand-en">Cognitive Assessment</span>
       </div>
-      <div class="topbar-note" id="topbarNote">简版 · 4 题</div>
+      <div class="topbar-note" id="topbarNote">简版 · 8 题</div>
     </header>
 
     <main id="app">
       <section class="screen start-screen" id="startScreen" aria-labelledby="startTitle">
         <p class="eyebrow">一般认知能力 · 简版</p>
         <h1 id="startTitle">认知水平测试</h1>
-        <p class="intro">本测试共 4 题，约需 3 分钟。请凭第一直觉作答，不要查阅资料。</p>
+        <p class="intro">本测试共 8 题，约需 3 分钟。请凭第一直觉作答，不要查阅资料。</p>
         <div class="facts" aria-label="测试信息">
-          <span>4 道题</span>
+          <span>8 道题</span>
           <span>约 3 分钟</span>
           <span>匿名</span>
         </div>
@@ -703,8 +704,8 @@
 
       <section class="screen quiz-screen" id="quizScreen" aria-labelledby="qTitle" hidden>
         <div class="progress-head">
-          <span id="progressLabel">第 1 题 / 共 4 题</span>
-          <span class="progress-percent" id="progressPercent">25%</span>
+          <span id="progressLabel">第 1 题 / 共 8 题</span>
+          <span class="progress-percent" id="progressPercent">13%</span>
         </div>
         <div
           class="progress-track"
@@ -713,7 +714,7 @@
           aria-label="答题进度"
           aria-valuemin="0"
           aria-valuemax="100"
-          aria-valuenow="25"
+          aria-valuenow="13"
         >
           <div class="progress-fill" id="progressFill"></div>
         </div>
@@ -769,12 +770,14 @@
       {
         prompt: "氯气的发现者是（）",
         options: ["于勒", "舍勒", "舍得", "山姆·费舍尔"],
-        answer: 1
+        answer: 1,
+        memeOptions: [2, 3]
       },
       {
         prompt: "镭元素的发现者是（）",
         options: ["玛丽·居里", "门捷列夫", "你真的想选这个吗？", "弗朗茨·哈珀"],
-        answer: 0
+        answer: 0,
+        memeOptions: []
       },
       {
         prompt: "新闻三要素是（）",
@@ -784,18 +787,49 @@
           "维亚切斯拉夫·巴兰尼科夫",
           "新（New）、事实（Truth）、报道（communication）"
         ],
-        answer: 3
+        answer: 3,
+        memeOptions: [0, 1, 2]
       },
       {
         prompt: "当你身边有人突然晕倒时，你应该（）",
         options: ["打 120", "打 110", "看 30 秒广告复活这个人", "给他人工呼吸"],
-        answer: 0
+        answer: 0,
+        memeOptions: [2]
+      },
+      {
+        prompt: "以下单词的中文释义正确的是（）",
+        options: [
+          "[ homeless ]：家庭女同",
+          "[ transparent ]：跨性别父母",
+          "[ change ]：嫦娥",
+          "[ context ]：上下文"
+        ],
+        answer: 3,
+        memeOptions: [0, 1, 2]
+      },
+      {
+        prompt: "卡夫卡的短篇小说《变形计》中，主角格里高尔从床上醒来时发现了自己变成了一只巨大的（）",
+        options: ["甲虫", "区", "大狗", "蝴蝶"],
+        answer: 0,
+        memeOptions: [1, 2]
+      },
+      {
+        prompt: "以下哪个选项符合成语的定义（）",
+        options: ["喜大普奔", "十动然拒", "曼巴奥特", "奔走相告", "欧内的手"],
+        answer: 3,
+        memeOptions: [2, 4]
+      },
+      {
+        prompt: "在《庄子 · 内篇 · 齐物论》中，庄周梦到的是（）",
+        options: ["蝴蝶", "青牛", "一只巨大的甲虫", "科比"],
+        answer: 0,
+        memeOptions: [3]
       }
     ];
 
     var AI_OPTIONS = [
       { label: "几乎不用", usesAI: false },
-      { label: "偶尔", usesAI: false },
+      { label: "偶尔", usesAI: true },
       { label: "经常", usesAI: true },
       { label: "离不开", usesAI: true }
     ];
@@ -844,7 +878,7 @@
       "你还挺执着"
     ];
 
-    var LETTERS = ["A", "B", "C", "D"];
+    var LETTERS = ["A", "B", "C", "D", "E"];
     var prefersReducedMotion = window.matchMedia
       ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
       : false;
@@ -1024,7 +1058,8 @@
     }
 
     function showResult() {
-      var high = correctCount >= 3;
+      var highThreshold = Math.ceil(QUESTIONS.length * 0.6);
+      var high = correctCount >= highThreshold;
       var key = (aiUse ? "ai_" : "noai_") + (high ? "high" : "low");
       var result = RESULTS[key];
 
@@ -1042,21 +1077,19 @@
         resultBody.appendChild(paragraph);
       }
 
-      var memeSignals = 0;
+      var memeValue = 0;
 
-      if (selectedAnswers[0] >= 2) {
-        memeSignals += 1;
+      for (var j = 0; j < QUESTIONS.length; j += 1) {
+        if (
+          selectedAnswers[j] !== undefined &&
+          QUESTIONS[j].memeOptions.indexOf(selectedAnswers[j]) !== -1
+        ) {
+          memeValue += 1;
+        }
       }
 
-      if (selectedAnswers[2] >= 0 && selectedAnswers[2] <= 2) {
-        memeSignals += 1;
-      }
-
-      if (selectedAnswers[3] === 2) {
-        memeSignals += 1;
-      }
-
-      resultSupplement.hidden = memeSignals < 2;
+      var memeIndex = memeValue / QUESTIONS.length;
+      resultSupplement.hidden = memeIndex <= 0.7;
 
       resultScreen.dataset.quadrant = key;
       quizScreen.hidden = true;
